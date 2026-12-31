@@ -62,7 +62,7 @@ export function UploadView({ user, repos, reposLoading, reposError, onAnalyzed }
           Show what you can do, without oversharing.
         </h1>
         <p className="mt-3 text-lg leading-relaxed text-ink-soft">
-          Bring a resume, one certificate, and one repository. VERITY checks them against each other, gives you a short
+          Bring a resume, one certificate, and one repository. Yatranjna checks them against each other, gives you a short
           assessment, and issues a skill record you control.
         </p>
       </div>
@@ -73,7 +73,7 @@ export function UploadView({ user, repos, reposLoading, reposError, onAnalyzed }
           <FileDrop title="Resume" hint="PDF, up to 5 MB." file={resume} onFile={setResume} />
           <FileDrop title="Certificate" hint="Signed PDFs verify best." file={certificate} onFile={setCertificate} />
           <p className="text-sm leading-relaxed text-ink-soft">
-            Files are stored on the VERITY server only to produce your record. They are scanned for scripts and
+            Files are stored on the Yatranjna server only to produce your record. They are scanned for scripts and
             hidden instructions before any AI model reads them.
           </p>
         </div>

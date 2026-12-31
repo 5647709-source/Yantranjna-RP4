@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 /**
  * Banknote-style guilloche rosette: overlapping epitrochoid curves.
- * The security-document pattern is what makes a VERITY record look like a record.
+ * The security-document pattern is what makes a Yatranjna record look like a record.
  */
 export function Guilloche({ className = "", rings = 18 }: { className?: string; rings?: number }) {
   const paths = useMemo(() => {
@@ -37,7 +37,7 @@ export function Guilloche({ className = "", rings = 18 }: { className?: string; 
 
 /** Circular verification seal, stamped once when a record is revealed. */
 export function Seal({ verified, className = "" }: { verified: boolean; className?: string }) {
-  const label = verified ? "VERITY VERIFIED RECORD  " : "VERITY PARTIAL RECORD  ";
+  const label = verified ? "YATRANJNA VERIFIED RECORD  " : "YATRANJNA PARTIAL RECORD  ";
   return (
     <svg viewBox="0 0 120 120" className={className} role="img" aria-label={verified ? "Verified record seal" : "Partially verified record seal"}>
       <defs>

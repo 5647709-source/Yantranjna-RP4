@@ -26,8 +26,8 @@ export function GitHubConnect({ user, repos, reposLoading, reposError, selected,
           </h2>
           <p className="mt-1 max-w-md text-sm leading-relaxed text-paper/70">
             {signedIn
-              ? "VERITY reads its languages, commit history, and README. Your access token stays in server memory and is never saved."
-              : "VERITY uses read access to analyze one repository you choose. Nothing is posted to GitHub on your behalf."}
+              ? "Yatranjna reads its languages, commit history, and README. Your access token stays in server memory and is never saved."
+              : "Yatranjna uses read access to analyze one repository you choose. Nothing is posted to GitHub on your behalf."}
           </p>
         </div>
       </div>

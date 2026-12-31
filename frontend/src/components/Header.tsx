@@ -12,8 +12,8 @@ export function Header({ user, onDisconnect, onOpenRecords, disconnecting }: Pro
   return (
     <header className="border-b border-rule">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-        <a href="/" className="group flex items-baseline gap-3" aria-label="VERITY home">
-          <span className="text-[1.6rem] font-black leading-none tracking-[0.22em] text-ink">VERITY</span>
+        <a href="/" className="group flex items-baseline gap-3" aria-label="Yatranjna home">
+          <span className="text-[1.6rem] font-black leading-none tracking-[0.22em] text-ink">Yatranjna</span>
           <span className="hidden text-sm text-ink-soft sm:inline">Proof of work, on your terms</span>
         </a>
 

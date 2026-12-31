@@ -17,7 +17,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     res = await fetch(`${API_BASE}${path}`, { credentials: "include", ...init });
   } catch {
     const target = API_BASE || window.location.origin;
-    throw new ApiError(0, `Can't reach the VERITY API at ${target}. Check that the backend is running.`);
+    throw new ApiError(0, `Can't reach the Yatranjna API at ${target}. Check that the backend is running.`);
   }
   if (!res.ok) {
     let message = `Request failed with HTTP ${res.status}.`;
