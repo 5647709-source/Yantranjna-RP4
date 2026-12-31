@@ -1,0 +1,25 @@
+# Secrets / local config
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Runtime uploads
+uploads/
+
+# Node / Vite
+node_modules/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
