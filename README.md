@@ -5,7 +5,6 @@ VERITY turns a candidate's resume, a certificate, and a GitHub repository into a
 ```
 frontend/  React + Vite + TypeScript + Tailwind CSS v4
 backend/   FastAPI + SQLAlchemy (PostgreSQL) + LangChain/Ollama multi-agent pipeline
-ai/        Earlier prototype scripts (not used by the app)
 ```
 
 ## How it works
@@ -74,28 +73,81 @@ Set `OLLAMA_MODEL` to use a different model. Larger models (for example `llama3.
 
 ## 4. Backend
 
+Before starting, make sure you have:
+- **Python 3.11+** and **Node.js 18+**
+- **PostgreSQL / Supabase connection URL** (`DATABASE_URL`)
+- **Groq** (`GROQ_API_KEY`) and **NVIDIA NIM** (`NVIDIA_API_KEY`) API keys for cloud multi-agent routing
+- **GitHub OAuth App** credentials (`GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`)
+- *(Optional)* **[Ollama](https://ollama.com/download)** running locally for automatic fallback or `LLM_MODE=ollama`
+
+### Step 1: Clone the repository
+
 ```powershell
+git clone https://github.com/5647709-source/Yantranjna-RP4.git
+cd Yantranjna-RP4
+```
+
+### Step 2: Backend setup & start
+
+**Windows (PowerShell):**
+```powershell
+Copy-Item backend\.env.example backend\.env
 cd backend
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-Copy-Item .env.example .env      # then edit DATABASE_URL, GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, OLLAMA_MODEL
-.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 ```
-Check it at http://localhost:8000/health. The response shows whether the database is reachable and whether OAuth is configured. Interactive API docs are at http://localhost:8000/docs.
 
-Run the tests (offline, using in-memory SQLite and mocked LLM/GitHub calls):
+**macOS / Linux:**
+```bash
+cp backend/.env.example backend/.env
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Open `backend/.env` and fill in `DATABASE_URL`, `GROQ_API_KEY`, `NVIDIA_API_KEY`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and `SESSION_SECRET`. Then start the API server:
+
 ```powershell
-.venv\Scripts\python.exe -m pytest -q
+uvicorn app.main:app --reload --host localhost --port 8000
+```
+
+Verify the backend at `http://localhost:8000/health` (interactive API docs are at `http://localhost:8000/docs`).
+
+To run the backend test suite (offline, using in-memory SQLite and mocked LLM/GitHub calls):
+```powershell
+pip install -r requirements-dev.txt
+pytest
 ```
 
 ## 5. Frontend
 
+### Step 3: Frontend setup & start
+
+Open a new terminal in the project root (`Yantranjna-RP4`):
+
+**Windows (PowerShell):**
 ```powershell
+Copy-Item frontend\.env.example frontend\.env
 cd frontend
 npm install
-Copy-Item .env.example .env      # VITE_API_BASE_URL=http://localhost:8000
-npm run dev                      # http://localhost:5173
-npm run build                    # production build into dist/
+npm run dev
+```
+
+**macOS / Linux:**
+```bash
+cp frontend/.env.example frontend/.env
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser (keep `VITE_API_BASE_URL=http://localhost:8000` in `frontend/.env` and use `localhost` rather than `127.0.0.1` so the GitHub OAuth HttpOnly session cookie works across ports).
+
+To create a production build (runs TypeScript type-checking and outputs to `frontend/dist/`):
+```powershell
+npm run build
 ```
 
 > Use `localhost` (not `127.0.0.1`) for both the frontend and the backend so the session cookie is shared.
